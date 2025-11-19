@@ -38,7 +38,7 @@ class LoginAPIController extends GetxController {
         await prefs.setString("token", data['token'] ?? '');
 
         Get.snackbar("Success", data['message'] ?? "Login successful!");
-        Get.offAllNamed(AppRoutes.SplashscreenPage);
+        Get.offAllNamed(AppRoutes.splash);
       } else {
         Get.snackbar("Login Failed", data['message'] ?? "Invalid credentials");
       }

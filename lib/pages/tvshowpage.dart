@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobile_11pplg2_19/controllers/tvcontroller.dart';
 
-class MobileFootballPlayer extends StatelessWidget {
-  MobileFootballPlayer({super.key});
+class Tvshowpage extends StatelessWidget {
+  Tvshowpage({super.key});
 
-  final Tvcontroller tvcontroller = Get.find();
+  final TvController tvcontroller = Get.find();
 
   @override
   Widget build(BuildContext context) {

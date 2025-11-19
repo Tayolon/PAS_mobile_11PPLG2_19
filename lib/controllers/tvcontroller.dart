@@ -1,38 +1,23 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobile_11pplg2_19/customitem/model_tvshow.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 
-class Tvcontroller extends GetxController {
-  var isMobile = true.obs;
-  var tv = <Tvshow>[
-    Tvshow(
-      nama: 'Lionel Messi',
-      id: 'Forward',
-      url: 10,
-      imageAsset: 'image/Messi.jpg',
-    ),
-    Tvshow(
-      nama: 'Cristiano Ronaldo',
-      id: 'Forward',
-      url: 7,
-      imageAsset: 'image/Ronaldo.jpg',
-    ),
-    // Tvshow(
-    //   nama: 'Neymar Jr',
-    //   posisi: 'Forward',
-    //   nomorPunggung: 11,
-    //   imageAsset: 'image/Neymar.jpg',
-    // ),
-  ].obs;
+class TvController extends GetxController {
+  RxList<Tvshow> shows = <Tvshow>[].obs;
 
-  void updatePlayer(int index, String nama, String posisi, int nomorPunggung) {
-    tv[index].nama = nama;
-    tv[index].id = posisi;
-    tv[index].url = nomorPunggung;
-    tv.refresh();
-  }
+  Future<void> fetchTvShows() async {
+    final response = await http.get(Uri.parse("https://api.tvmaze.com/shows"));
 
-  void updateLayout(BoxConstraints constraints) {
-    isMobile.value = constraints.maxWidth < 600;
+    if (response.statusCode == 200) {
+      final data = json.decode(response.body);
+
+      // ---------- THIS IS WHERE YOU PUT IT ----------
+      shows.value = data
+          .map<Tvshow>((e) => Tvshow.fromJson(e as Map<String, dynamic>))
+          .toList();
+    } else {
+      print("Error fetching shows");
+    }
   }
 }

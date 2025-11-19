@@ -5,6 +5,6 @@ import 'package:pas_mobile_11pplg2_19/controllers/registercontroller.dart';
 class Registerbinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<Registercontroller>(() => Registercontroller());
+    Get.lazyPut<RegisterController>(() => RegisterController());
   }
 }
